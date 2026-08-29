@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Clan - Multi-Disciplinary Hackathon Matchmaker</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+  <!-- ====================================================================== -->
+  <!-- 1. LOADING / SPLASH SCREEN                                             -->
+  <!-- ====================================================================== -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-logo-wrapper">
+      <div class="loading-logo-glow"></div>
+      <img src="assets/images/logo.png" alt="Campus Clan Logo" class="loading-logo-img">
+    </div>
+    <h1 class="loading-title">Campus <span>Clan</span></h1>
+    <p class="loading-subtitle">Uniting Multi-Disciplinary Innovators for College Hackathons...</p>
+    <div class="loading-bar-container">
+      <div id="loading-bar-fill" class="loading-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- 2. NAVBAR                                                              -->
+  <!-- ====================================================================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <!-- Logo Branding -->
+      <div class="brand-logo" onclick="location.reload()">
+        <img src="assets/images/logo.png" alt="Campus Clan" class="brand-logo-img">
+        <span class="brand-name">Campus<span>Clan</span></span>
+      </div>
+
+      <!-- Live Search Bar -->
+      <div class="nav-search">
+        <div class="search-input-wrapper">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" id="nav-search-input" placeholder="Search clans, skills, tech stack...">
+          <span class="search-shortcut">/</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <ul class="nav-links">
+        <li class="nav-item">
+          <a class="nav-link active" data-tab="discover">
+            <i class="fas fa-compass"></i> Discover
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-tab="my-clans">
+            <i class="fas fa-shield-alt"></i> My Clans
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-tab="recruitment">
+            <i class="fas fa-bullhorn"></i> Recruitment
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-tab="competitions">
+            <i class="fas fa-trophy"></i> Competitions
+          </a>
+        </li>
+      </ul>
+
+      <!-- User Actions & Profile -->
+      <div class="nav-actions">
+        <button class="btn btn-primary btn-sm" onclick="openCreateClanModal()">
+          <i class="fas fa-plus"></i> Create Clan
+        </button>
+
+        <!-- Notifications Bell -->
+        <div style="position: relative;">
+          <button class="icon-btn" id="nav-notif-btn" title="Notifications" onclick="toggleNotificationsDrawer()">
+            <i class="fas fa-bell"></i>
+            <span class="badge-counter" id="nav-notif-count">1</span>
+          </button>
+
+          <!-- Notifications Dropdown -->
+          <div id="notifications-dropdown" style="display: none; position: absolute; right: 0; top: 48px; width: 320px; background: #FFFFFF; border-radius: 16px; box-shadow: var(--shadow-xl); border: 1px solid var(--border-light); z-index: 200; overflow: hidden;">
+            <div style="padding: 12px 16px; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; background: #F8FAFC;">
+              <span style="font-weight: 800; font-size: 0.88rem; color: var(--text-dark-primary);">Notifications</span>
+              <span style="font-size: 0.72rem; color: var(--primary-purple); font-weight: 700; cursor: pointer;" onclick="StorageService.markAllNotificationsRead(); renderUserProfileNav(); toggleNotificationsDrawer();">Mark read</span>
+            </div>
+            <div id="notifs-list-container" style="max-height: 260px; overflow-y: auto;"></div>
+          </div>
+        </div>
+
+        <!-- Student Profile Trigger -->
+        <div class="profile-pill" onclick="openLinkedInProfileModal()" title="View Your LinkedIn-Style Profile">
+          <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80" id="nav-user-avatar" class="profile-avatar" alt="Avatar">
+          <span class="profile-name" id="nav-user-name">Piyush</span>
+          <i class="fas fa-chevron-down" style="font-size: 0.65rem; color: var(--text-dark-muted);"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================================== -->
+  <!-- 3. MAIN CONTENT                                                        -->
+  <!-- ====================================================================== -->
+  <main class="main-content">
+    <div class="container">
+      
+      <!-- HERO BANNER -->
+      <section class="hero-section">
+        <div class="hero-banner">
+          <div class="hero-content">
+            <div class="hero-tagline">
+              <i class="fas fa-rocket"></i> Multi-Disciplinary Campus Collaboration
+            </div>
+            <h1 class="hero-title">
+              Find Your <span>Dream Team</span>
+            </h1>
+            <p class="hero-description">
+              Connect with developers, designers, and business strategists from B.Tech, BCA, B.Sc, BBA, B.Com and Design to build winning hackathon clans.
+            </p>
+            <div class="hero-cta-group">
+              <button class="btn btn-primary" onclick="document.getElementById('recommended-section').scrollIntoView({behavior: 'smooth'})">
+                Explore Clans <i class="fas fa-arrow-right"></i>
+              </button>
+              <button class="btn btn-outline-white" onclick="openCreateClanModal()">
+                <i class="fas fa-plus-circle"></i> Create a Clan
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Right Visual -->
+          <div class="hero-visual">
+            <div class="hero-illustration-wrapper">
+              <div class="floating-badge badge-pos-1">
+                <i class="fas fa-code" style="color: #818CF8;"></i> Full Stack
+              </div>
+              <div class="floating-badge badge-pos-2">
+                <i class="fas fa-chart-line" style="color: #34D399;"></i> Pitch & FinTech
+              </div>
+              <div class="floating-badge badge-pos-3">
+                <i class="fab fa-figma" style="color: #FB7185;"></i> UI/UX Design
+              </div>
+
+              <div class="hero-avatar-card">
+                <div class="avatar-preview-row">
+                  <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80" alt="Dev 1">
+                  <img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&auto=format&fit=crop&q=80" alt="Dev 2">
+                  <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80" alt="Dev 3">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80" alt="Dev 4">
+                </div>
+                <span class="hero-live-badge">
+                  <span class="pulse-dot"></span> 180+ Innovators Online
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPANDED CATEGORY FILTERS (WITH PROPER SPACING & HOVER) -->
+      <section class="filter-section">
+        <div class="filter-pills-row">
+          <button class="filter-pill active" data-filter="All">All Clans</button>
+          <button class="filter-pill" data-filter="AI/ML">🤖 AI & GenAI</button>
+          <button class="filter-pill" data-filter="Web Dev">💻 Web & Cloud</button>
+          <button class="filter-pill" data-filter="App Dev">📱 Mobile Apps</button>
+          <button class="filter-pill" data-filter="FinTech">📈 FinTech & Pitch</button>
+          <button class="filter-pill" data-filter="UI/UX">🎨 UI/UX & Design</button>
+          <button class="filter-pill" data-filter="Cyber Security">🛡️ Cyber Security</button>
+          <button class="filter-pill" data-filter="Data Science">📊 Data Science</button>
+          <button class="filter-pill" data-filter="Blockchain">⛓️ Web3 & Crypto</button>
+          <button class="filter-pill" data-filter="IoT">⚡ IoT & Robotics</button>
+        </div>
+      </section>
+
+      <!-- RECOMMENDED CLANS SECTION -->
+      <section id="recommended-section" style="margin-bottom: 48px;">
+        <div class="section-header">
+          <h2 class="section-title" id="clans-section-title">
+            Recommended Clans <span class="highlight">For You</span> 👏
+          </h2>
+          <a href="#" class="section-link" onclick="openStudentProfileModal(); return false;">
+            Update Your Profile & Skills <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="clans-grid" id="clans-grid"></div>
+      </section>
+
+      <!-- UPCOMING EVENTS & COMPETITIONS SECTION -->
+      <section id="competitions-section" class="competitions-section">
+        <div class="section-header">
+          <h2 class="section-title">
+            Upcoming <span style="color: var(--primary-orange);">Competitions</span> 🏆
+          </h2>
+          <button class="btn btn-outline btn-sm" onclick="openAdminEventModal()">
+            <i class="fas fa-plus-circle"></i> + Admin Add Event
+          </button>
+        </div>
+
+        <!-- Clean Competitions Grid -->
+        <div class="competitions-grid" id="competitions-grid"></div>
+      </section>
+
+      <!-- ABOUT US & DEVELOPERS CREDITS SECTION -->
+      <section class="about-section">
+        <div style="text-align: center; max-width: 720px; margin: 0 auto 16px;">
+          <span style="font-size: 0.8rem; font-weight: 800; color: var(--primary-orange); text-transform: uppercase; letter-spacing: 1px;">ABOUT US</span>
+          <h2 style="font-size: 1.85rem; font-weight: 900; color: var(--text-dark-primary); margin-top: 6px;">
+            We are Nexus Knights
+          </h2>
+          <p style="color: var(--text-dark-secondary); font-size: 0.92rem; line-height: 1.6; margin-top: 10px;">
+            We are Nexus Knights, a team of first-year students working together to develop the Student Management and Recruitment Web Application for college hackathons and multidisciplinary team building.
+          </p>
+        </div>
+
+        <!-- Developers Credits Grid -->
+        <div class="creators-grid" id="creators-container"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ====================================================================== -->
+  <!-- 4. FOOTER                                                              -->
+  <!-- ====================================================================== -->
+  <footer style="background: #0B0F19; color: #94A3B8; padding: 40px 0 28px; border-top: 1px solid rgba(255,255,255,0.08); margin-top: 50px;">
+    <div class="container">
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-bottom: 24px;">
+        <div class="brand-logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+          <img src="assets/images/logo.png" alt="Campus Clan" class="brand-logo-img">
+          <span class="brand-name" style="color: #FFFFFF;">Campus<span style="color: var(--primary-orange);">Clan</span></span>
+        </div>
+        <p style="font-size: 0.86rem; max-width: 480px;">
+          Empowering university students from Engineering, Commerce, Science, Design, and Management to build hackathon clans together.
+        </p>
+      </div>
+      <div style="border-top: 1px solid rgba(255,255,255,0.06); padding-top: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.8rem;">
+        <span>&copy; 2026 Campus Clan. Built by <strong style="color: #FFFFFF;">Nexus Knights</strong></span>
+        <span>Made for Campus Hackathons & Multi-Disciplinary Innovation</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================== -->
+  <!-- 5. MODALS & POPUPS                                                     -->
+  <!-- ====================================================================== -->
+
+  <!-- MODAL 1: FULL-VIEW LINKEDIN-STYLE STUDENT PROFILE -->
+  <div class="modal-overlay" id="linkedin-profile-modal">
+    <div class="modal-card profile-modal-card">
+      <div class="profile-cover-banner" id="lp-banner">
+        <button class="modal-close-btn" style="position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.9);" onclick="closeLinkedInProfileModal()">&times;</button>
+      </div>
+      
+      <div class="profile-header-content">
+        <div class="profile-avatar-wrapper">
+          <img src="" id="lp-avatar" class="profile-main-avatar" alt="Avatar">
+          <div class="profile-online-badge"></div>
+        </div>
+
+        <div class="profile-name-row">
+          <div>
+            <h2 class="profile-full-name" id="lp-name">Piyush Maurya</h2>
+            <p class="profile-headline" id="lp-headline"></p>
+          </div>
+          <div>
+            <button class="btn btn-outline btn-sm" onclick="closeLinkedInProfileModal(); openStudentProfileModal();">
+              <i class="fas fa-edit"></i> Edit Profile
+            </button>
+          </div>
+        </div>
+
+        <div class="profile-meta-chips">
+          <span class="meta-chip" id="lp-degree-chip"><i class="fas fa-graduation-cap"></i> Degree</span>
+          <span class="meta-chip" id="lp-college-chip"><i class="fas fa-university"></i> University</span>
+          <span class="meta-chip meta-chip-green"><i class="fas fa-check-circle"></i> Open to Hackathon Clans</span>
+        </div>
+
+        <!-- Social Media Handles -->
+        <div class="profile-socials-row" id="lp-socials-container"></div>
+
+        <!-- About Section -->
+        <div class="profile-section-block">
+          <h3 class="profile-section-title"><i class="fas fa-user-circle" style="color: var(--primary-purple);"></i> About</h3>
+          <p class="profile-about-text" id="lp-about"></p>
+        </div>
+
+        <!-- Skills & Endorsements -->
+        <div class="profile-section-block">
+          <h3 class="profile-section-title"><i class="fas fa-tools" style="color: var(--primary-orange);"></i> Skills & Tools</h3>
+          <div id="lp-skills" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
+        </div>
+
+        <!-- Hackathon Achievements -->
+        <div class="profile-section-block">
+          <h3 class="profile-section-title"><i class="fas fa-award" style="color: #F59E0B;"></i> Hackathon Achievements</h3>
+          <div id="lp-achievements"></div>
+        </div>
+      </div>
+      
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeLinkedInProfileModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: EDIT STUDENT PROFILE (COMPREHENSIVE MULTI-DISCIPLINARY DROPDOWNS) -->
+  <div class="modal-overlay" id="student-profile-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <i class="fas fa-user-graduate" style="color: var(--primary-purple);"></i>
+          Edit Student Profile
+        </h3>
+        <button class="modal-close-btn" onclick="closeStudentProfileModal()">&times;</button>
+      </div>
+      <form onsubmit="handleSaveProfileSubmit(event)">
+        <div class="modal-body">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Full Name <span class="req">*</span></label>
+              <input type="text" class="form-control" id="profile-name-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Professional Headline <span class="req">*</span></label>
+              <input type="text" class="form-control" id="profile-headline-input" placeholder="e.g. AI & DS | UI/UX Designer" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Degree / Program <span class="req">*</span></label>
+              <select class="form-control" id="profile-degree-input">
+                <option value="B.Tech / B.E (Engineering & Tech)">B.Tech / B.E (Engineering & Tech)</option>
+                <option value="BCA (Computer Applications)">BCA (Computer Applications)</option>
+                <option value="MCA (Master of Computer Applications)">MCA (Master of Computer Applications)</option>
+                <option value="B.Sc (Computer Science / IT / Data Science / Maths)">B.Sc (Computer Science / IT / Data Science / Maths)</option>
+                <option value="M.Sc (CS / AI / Data Science / IT)">M.Sc (CS / AI / Data Science / IT)</option>
+                <option value="BBA (Business Administration, Marketing & Pitching)">BBA (Business Administration, Marketing & Pitching)</option>
+                <option value="MBA (Business Strategy, Finance & Operations)">MBA (Business Strategy, Finance & Operations)</option>
+                <option value="B.Com / B.Com (Hons) (Finance, Accounts & Analytics)">B.Com / B.Com (Hons) (Finance, Accounts & Analytics)</option>
+                <option value="M.Com (Financial Analytics)">M.Com (Financial Analytics)</option>
+                <option value="B.Des / M.Des (UI/UX, Product Design)">B.Des / M.Des (UI/UX, Product Design)</option>
+                <option value="BA / MA (Economics, Mass Comm, Journalism)">BA / MA (Economics, Mass Comm, Journalism)</option>
+                <option value="B.Arch (Architecture & 3D Modeling)">B.Arch (Architecture & 3D Modeling)</option>
+                <option value="Polytechnic / Diploma in Tech">Polytechnic / Diploma in Tech</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Branch / Specialization <span class="req">*</span></label>
+              <input type="text" class="form-control" id="profile-branch-input" placeholder="e.g. AI & Data Science, CSE, Finance, UI/UX" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Academic Year <span class="req">*</span></label>
+              <select class="form-control" id="profile-year-input">
+                <option value="1st Year" selected>1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+                <option value="Final Year">Final Year / Postgrad</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email ID</label>
+              <input type="email" class="form-control" id="profile-email-input" readonly style="background: #F8FAFC; color: var(--text-dark-muted);">
+            </div>
+          </div>
+
+          <!-- Skills Tag Builder -->
+          <div class="form-group">
+            <label class="form-label">Skills & Tools <span class="req">*</span></label>
+            <div class="tag-input-container" id="profile-skills-container"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">About Me / Bio</label>
+            <textarea class="form-control" id="profile-bio-input" placeholder="What are your strengths? What hackathons excite you?"></textarea>
+          </div>
+
+          <!-- Flexible & Optional Social Handles -->
+          <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--text-dark-primary); margin: 18px 0 10px;">
+            <i class="fas fa-share-alt" style="color: var(--primary-purple);"></i> Social Media Handles (Optional)
+          </h4>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label"><i class="fab fa-linkedin" style="color: #0A66C2;"></i> LinkedIn URL</label>
+              <input type="url" class="form-control" id="profile-linkedin-input" placeholder="https://linkedin.com/in/username">
+            </div>
+            <div class="form-group">
+              <label class="form-label"><i class="fab fa-github"></i> GitHub URL</label>
+              <input type="url" class="form-control" id="profile-github-input" placeholder="https://github.com/username">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label"><i class="fab fa-twitter" style="color: #1DA1F2;"></i> Twitter / X URL</label>
+              <input type="url" class="form-control" id="profile-twitter-input" placeholder="https://twitter.com/username">
+            </div>
+            <div class="form-group">
+              <label class="form-label"><i class="fas fa-globe" style="color: var(--primary-purple);"></i> Portfolio / Behance URL</label>
+              <input type="url" class="form-control" id="profile-portfolio-input" placeholder="https://yourportfolio.com">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label"><i class="fab fa-instagram" style="color: #E1306C;"></i> Instagram Handle URL</label>
+            <input type="url" class="form-control" id="profile-instagram-input" placeholder="https://instagram.com/username">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeStudentProfileModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CREATE CLAN (WITH 3-MEMBER RULE, BRANDING & EXPANDED DOMAINS) -->
+  <div class="modal-overlay" id="create-clan-modal">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <i class="fas fa-shield-alt" style="color: var(--primary-orange);"></i>
+          Create a New Clan
+        </h3>
+        <button class="modal-close-btn" onclick="closeCreateClanModal()">&times;</button>
+      </div>
+      <form onsubmit="handleCreateClanSubmit(event)">
+        <div class="modal-body">
+          <div class="members-rule-banner">
+            <div class="members-rule-banner-icon">⚠️</div>
+            <div class="members-rule-banner-text">
+              <strong>Clan Rules:</strong> (1) Each student can belong to <strong>only 1 active Clan</strong>. (2) At registration, assign at least <strong>3 initial members</strong>.
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Clan Name <span class="req">*</span></label>
+              <input type="text" class="form-control" id="new-clan-name" placeholder="e.g. Nexus Knights, CodeForge" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Domain / Category <span class="req">*</span></label>
+              <select class="form-control" id="new-clan-category">
+                <option value="AI/ML">AI / Machine Learning & GenAI</option>
+                <option value="Web Dev">Full Stack Web & Cloud Development</option>
+                <option value="App Dev">Mobile App Development (Flutter/Android/iOS)</option>
+                <option value="FinTech">FinTech, Business Pitch & Case Study</option>
+                <option value="UI/UX">UI/UX, AR/VR & Product Design</option>
+                <option value="Cyber Security">Cyber Security & Ethical Hacking</option>
+                <option value="Data Science">Data Science, Big Data & Analytics</option>
+                <option value="Blockchain">Blockchain, Web3 & Smart Contracts</option>
+                <option value="IoT">IoT, Robotics & Hardware Innovation</option>
+                <option value="Open Innovation">Open Innovation & Social Impact</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Clan Tagline <span class="req">*</span></label>
+            <input type="text" class="form-control" id="new-clan-tagline" placeholder="e.g. Building next-gen student management & hackathon solutions" required>
+          </div>
+
+          <!-- Clan Custom Branding (Logo & Banner) -->
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label"><i class="fas fa-image"></i> Clan Logo Image URL <span class="form-label-hint">(Optional)</span></label>
+              <input type="url" class="form-control" id="new-clan-logo-url" placeholder="https://example.com/logo.png">
+            </div>
+            <div class="form-group">
+              <label class="form-label"><i class="fas fa-panorama"></i> Clan Cover Banner Image URL <span class="form-label-hint">(Optional)</span></label>
+              <input type="url" class="form-control" id="new-clan-banner-url" placeholder="https://example.com/banner.jpg">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Tech Stack & Tools <span class="req">*</span></label>
+            <div class="tag-input-container" id="new-clan-tech-container"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Clan Description</label>
+            <textarea class="form-control" id="new-clan-desc" placeholder="What are your goals?"></textarea>
+          </div>
+
+          <!-- Clan Social Links (Optional) -->
+          <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--text-dark-primary); margin: 18px 0 10px;">
+            <i class="fas fa-link" style="color: var(--primary-purple);"></i> Clan Community & Social Links (Optional)
+          </h4>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label"><i class="fab fa-discord" style="color: #5865F2;"></i> Clan Discord Invite URL</label>
+              <input type="url" class="form-control" id="new-clan-discord" placeholder="https://discord.gg/invite">
+            </div>
+            <div class="form-group">
+              <label class="form-label"><i class="fab fa-github"></i> Clan GitHub Org / Repo</label>
+              <input type="url" class="form-control" id="new-clan-github" placeholder="https://github.com/clan-name">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label"><i class="fab fa-linkedin" style="color: #0A66C2;"></i> Clan LinkedIn Page</label>
+            <input type="url" class="form-control" id="new-clan-linkedin" placeholder="https://linkedin.com/company/clan">
+          </div>
+
+          <!-- MANDATORY 3 INITIAL MEMBERS -->
+          <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--text-dark-primary); margin: 22px 0 12px;">
+            <i class="fas fa-users-cog" style="color: var(--primary-purple);"></i> Mandatory 3 Members (Roles Decided Here)
+          </h4>
+
+          <!-- Member 1: Leader -->
+          <div class="member-row-card">
+            <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 6px;">
+              <span class="member-role-tag role-leader">👑 Clan Leader (You)</span>
+            </div>
+            <div class="form-grid-2">
+              <input type="text" class="form-control" id="new-clan-leader-name" placeholder="Leader Name" required>
+              <input type="email" class="form-control" id="new-clan-leader-email" placeholder="Leader Email" required>
+            </div>
+            <input type="hidden" id="new-clan-leader-degree">
+            <input type="hidden" id="new-clan-leader-branch">
+          </div>
+
+          <!-- Member 2: Co-Leader -->
+          <div class="member-row-card">
+            <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 6px;">
+              <span class="member-role-tag role-co-leader">⭐ Co-Leader (Required)</span>
+            </div>
+            <div class="form-grid-2" style="margin-bottom: 6px;">
+              <input type="text" class="form-control" id="new-clan-co-name" placeholder="Co-Leader Name" required>
+              <input type="email" class="form-control" id="new-clan-co-email" placeholder="Co-Leader Email" required>
+            </div>
+            <div class="form-grid-2">
+              <select class="form-control" id="new-clan-co-degree">
+                <option value="B.Tech" selected>B.Tech / B.E (Engineering)</option>
+                <option value="BCA">BCA (Computer Applications)</option>
+                <option value="MCA">MCA (Master of Computer Apps)</option>
+                <option value="B.Sc">B.Sc (Data Science / IT / CS)</option>
+                <option value="BBA">BBA (Management & Pitching)</option>
+                <option value="MBA">MBA (Strategy & Finance)</option>
+                <option value="B.Com">B.Com (Commerce & Finance)</option>
+                <option value="B.Des">B.Des (UI/UX & Product Design)</option>
+              </select>
+              <input type="text" class="form-control" id="new-clan-co-branch" placeholder="Branch (e.g. AI & DS, IT, Finance)">
+            </div>
+          </div>
+
+          <!-- Member 3: Core Member -->
+          <div class="member-row-card">
+            <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 6px;">
+              <span class="member-role-tag role-member">👤 Member 3 (Required)</span>
+            </div>
+            <div class="form-grid-2" style="margin-bottom: 6px;">
+              <input type="text" class="form-control" id="new-clan-m3-name" placeholder="Member 3 Name" required>
+              <input type="email" class="form-control" id="new-clan-m3-email" placeholder="Member 3 Email" required>
+            </div>
+            <div class="form-grid-2">
+              <select class="form-control" id="new-clan-m3-degree">
+                <option value="B.Tech" selected>B.Tech / B.E (Engineering)</option>
+                <option value="BCA">BCA (Computer Applications)</option>
+                <option value="MCA">MCA (Master of Computer Apps)</option>
+                <option value="B.Sc">B.Sc (Data Science / IT / CS)</option>
+                <option value="BBA">BBA (Management & Pitching)</option>
+                <option value="MBA">MBA (Strategy & Finance)</option>
+                <option value="B.Com">B.Com (Commerce & Finance)</option>
+                <option value="B.Des">B.Des (UI/UX & Product Design)</option>
+              </select>
+              <input type="text" class="form-control" id="new-clan-m3-branch" placeholder="Branch (e.g. CSE, Design, Analytics)">
+            </div>
+          </div>
+
+          <!-- Recruitment Toggle -->
+          <div style="background: #F8FAFC; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 14px; margin-top: 14px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <label for="new-clan-recruitment-toggle" style="font-weight: 700; font-size: 0.9rem; cursor: pointer;">
+                <i class="fas fa-bullhorn" style="color: var(--primary-orange);"></i> Open for Recruitment immediately?
+              </label>
+              <input type="checkbox" id="new-clan-recruitment-toggle" checked style="width: 18px; height: 18px; cursor: pointer;">
+            </div>
+            <input type="text" class="form-control" id="new-clan-roles" placeholder="Roles Needed (e.g. Backend Dev, UI/UX Designer, Pitch Specialist)">
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeCreateClanModal()">Cancel</button>
+          <button type="submit" class="btn btn-orange">
+            <i class="fas fa-check-circle"></i> Register & Launch Clan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: FULL-VIEW CLAN DASHBOARD -->
+  <div class="modal-overlay" id="clan-detail-modal">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <i class="fas fa-shield-alt" style="color: var(--primary-purple);"></i>
+          Clan Dashboard
+        </h3>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <!-- Edit Clan Button (Leader/Co-Leader only) -->
+          <button class="btn btn-outline btn-sm" id="clan-edit-action-btn" style="display: none;" onclick="openEditClanModal()">
+            <i class="fas fa-pen"></i> Edit Clan
+          </button>
+          <button class="modal-close-btn" onclick="closeClanDetailModal()">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body" style="padding-bottom: 12px;">
+        
+        <!-- Clan Hero Header with Logo & Banner -->
+        <div class="clan-detail-hero" id="clan-detail-hero">
+          <div class="clan-hero-inner">
+            <div class="clan-header-branding-row">
+              <div class="clan-brand-left">
+                <!-- Clan Custom Logo Box -->
+                <div class="clan-custom-logo-box" id="clan-detail-logo-box"></div>
+                <div>
+                  <h2 class="clan-detail-title" id="clan-detail-name">NEXUS KNIGHT</h2>
+                  <span class="clan-category-badge" id="clan-detail-category" style="background: rgba(255,255,255,0.2); color: #FFFFFF;">AI/ML</span>
+                </div>
+              </div>
+
+              <!-- Quick Recruitment Toggle + Skill Manager Container -->
+              <div id="clan-recruitment-toggle-container"></div>
+            </div>
+
+            <p id="clan-detail-tagline" style="font-size: 0.96rem; color: #F1F5F9;"></p>
+            
+            <!-- Clan Social Links -->
+            <div class="clan-social-links-row" id="clan-detail-socials-row"></div>
+          </div>
+        </div>
+
+        <div class="clan-tabs">
+          <button class="clan-tab-btn active" id="clan-tab-overview-btn" onclick="switchClanTab('overview')">
+            <i class="fas fa-info-circle"></i> Overview
+          </button>
+          <button class="clan-tab-btn" id="clan-tab-roster-btn" onclick="switchClanTab('roster')">
+            <i class="fas fa-users"></i> Clan Roster
+          </button>
+          <button class="clan-tab-btn" id="clan-tab-chat-btn" onclick="switchClanTab('chat')">
+            <i class="fas fa-comments"></i> In-Clan Chat
+          </button>
+          <button class="clan-tab-btn" id="clan-tab-trophies-btn" onclick="switchClanTab('trophies')">
+            <i class="fas fa-trophy"></i> Trophy Cabinet
+          </button>
+          <button class="clan-tab-btn" id="clan-tab-requests-btn" onclick="switchClanTab('requests')">
+            <i class="fas fa-user-plus"></i> Join Requests 
+            <span class="badge-counter" id="clan-requests-count-badge" style="position: static; margin-left: 4px;">0</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: OVERVIEW -->
+        <div class="tab-content active" id="clan-tab-content-overview">
+          <div style="margin-bottom: 18px;">
+            <h4 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 6px;">About Clan</h4>
+            <p id="clan-detail-desc" style="color: var(--text-dark-secondary); font-size: 0.9rem; line-height: 1.6;"></p>
+          </div>
+
+          <div style="margin-bottom: 18px;">
+            <h4 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 8px;">Tech Stack & Tools</h4>
+            <div id="clan-detail-techstack" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
+          </div>
+
+          <div>
+            <h4 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 8px;">Open Recruitment Positions</h4>
+            <div id="clan-detail-open-roles" style="display: flex; flex-direction: column; gap: 8px;"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: ROSTER -->
+        <div class="tab-content" id="clan-tab-content-roster">
+          <div style="margin-bottom: 14px; font-size: 0.84rem; color: var(--text-dark-muted);">
+            <i class="fas fa-info-circle"></i> Click on any member to view their LinkedIn-style student profile.
+          </div>
+          <div class="roster-list" id="clan-detail-roster-list"></div>
+        </div>
+
+        <!-- TAB 3: IN-CLAN CHAT -->
+        <div class="tab-content" id="clan-tab-content-chat"></div>
+
+        <!-- TAB 4: TROPHY CABINET -->
+        <div class="tab-content" id="clan-tab-content-trophies">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+            <p style="font-size: 0.86rem; color: var(--text-dark-muted);">Past hackathon wins and verified certificates.</p>
+            <div id="add-trophy-btn-container" style="display: none;">
+              <button class="btn btn-outline btn-sm" onclick="openAddTrophyModal()">
+                <i class="fas fa-plus"></i> Add Trophy
+              </button>
+            </div>
+          </div>
+          <div class="trophies-grid" id="clan-trophies-grid"></div>
+        </div>
+
+        <!-- TAB 5: JOIN REQUESTS -->
+        <div class="tab-content" id="clan-tab-content-requests">
+          <div id="clan-detail-requests-list"></div>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeClanDetailModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: MANAGE RECRUITMENT & SELECT REQUIRED SKILLS/ROLES (NEW!) -->
+  <div class="modal-overlay" id="manage-recruitment-modal">
+    <div class="modal-card" style="max-width: 620px;">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <i class="fas fa-user-plus" style="color: var(--primary-orange);"></i>
+          Manage Clan Recruitment
+        </h3>
+        <button class="modal-close-btn" onclick="closeManageRecruitmentModal()">&times;</button>
+      </div>
+      <form onsubmit="handleSaveRecruitmentSubmit(event)">
+        <input type="hidden" id="rec-mgr-clan-id">
+        <div class="modal-body">
+          
+          <!-- Toggle Recruitment ON/OFF -->
+          <div style="background: #FFF7ED; border: 1.5px solid #FED7AA; border-radius: 14px; padding: 14px 18px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between;">
+            <div>
+              <strong style="color: #9A3412; font-size: 0.92rem; display: block;">Recruitment Status</strong>
+              <span style="font-size: 0.8rem; color: #C2410C;">Turn ON to accept new applications from students</span>
+            </div>
+            <label style="position: relative; display: inline-block; width: 48px; height: 26px;">
+              <input type="checkbox" id="rec-mgr-toggle" style="opacity: 0; width: 0; height: 0;">
+              <span style="position: absolute; cursor: pointer; inset: 0; background-color: #CBD5E1; transition: .3s; border-radius: 34px;" onclick="this.previousElementSibling.checked = !this.previousElementSibling.checked"></span>
+            </label>
+          </div>
+
+          <!-- Quick Preset Skill & Role Pills -->
+          <div class="form-group">
+            <label class="form-label">
+              <i class="fas fa-magic" style="color: var(--primary-purple);"></i> Quick Select Hackathon Roles Needed:
+            </label>
+            <div class="preset-roles-grid" id="preset-roles-container"></div>
+          </div>
+
+          <!-- Current Selected Tags Builder -->
+          <div class="form-group">
+            <label class="form-label">Selected Positions & Custom Skills Needed <span class="req">*</span></label>
+            <div class="tag-input-container" id="rec-mgr-tags-container"></div>
+            <span style="font-size: 0.74rem; color: var(--text-dark-muted); margin-top: 4px; display: block;">
+              Click pills above or type any custom skill/role and press Enter.
+            </span>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeManageRecruitmentModal()">Cancel</button>
+          <button type="submit" class="btn btn-orange">Save Recruitment Config</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 6: LEAVE CLAN WITH REASON (NEW!) -->
+  <div class="modal-overlay" id="leave-clan-modal">
+    <div class="modal-card" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 class="modal-title" style="color: #EF4444;">
+          <i class="fas fa-sign-out-alt"></i> Leave Clan Confirmation
+        </h3>
+        <button class="modal-close-btn" onclick="closeLeaveClanModal()">&times;</button>
+      </div>
+      <form onsubmit="handleConfirmLeaveClanSubmit(event)">
+        <input type="hidden" id="leave-clan-target-id">
+        <input type="hidden" id="leave-clan-member-id">
+        <div class="modal-body">
+          <div style="background: #FEF2F2; border: 1px solid #FECACA; border-radius: 12px; padding: 14px; margin-bottom: 16px;">
+            <p style="font-size: 0.88rem; color: #991B1B; font-weight: 700; margin-bottom: 4px;">
+              You are about to leave <span id="leave-clan-name-text"></span>.
+            </p>
+            <p style="font-size: 0.8rem; color: #B91C1C;">
+              Once you leave, your spot will be freed up and you will be able to join or create another clan.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Reason for Leaving <span class="req">*</span></label>
+            <textarea class="form-control" id="leave-clan-reason-input" placeholder="Please provide your reason (e.g. Domain change, schedule conflict, exploring new hackathon)..." required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeLeaveClanModal()">Cancel</button>
+          <button type="submit" class="btn btn-outline" style="color: #EF4444; border-color: #FECACA; background: #FEF2F2;">
+            Confirm & Leave Clan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 7: EDIT CLAN & CUSTOM BRANDING -->
+  <div class="modal-overlay" id="edit-clan-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <i class="fas fa-edit" style="color: var(--primary-purple);"></i>
+          Edit Clan Details
+        </h3>
+        <button class="modal-close-btn" onclick="closeEditClanModal()">&times;</button>
+      </div>
+      <form onsubmit="handleEditClanSubmit(event)">
+        <input type="hidden" id="edit-clan-id">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Clan Name <span class="req">*</span></label>
+            <input type="text" class="form-control" id="edit-clan-name" required>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Tagline <span class="req">*</span></label>
+              <input type="text" class="form-control" id="edit-clan-tagline" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Category <span class="req">*</span></label>
+              <select class="form-control" id="edit-clan-category">
+                <option value="AI/ML">AI / Machine Learning & GenAI</option>
+                <option value="Web Dev">Full Stack Web & Cloud Development</option>
+                <option value="App Dev">Mobile App Development (Flutter/Android/iOS)</option>
+                <option value="FinTech">FinTech, Business Pitch & Case Study</option>
+                <option value="UI/UX">UI/UX, AR/VR & Product Design</option>
+                <option value="Cyber Security">Cyber Security & Ethical Hacking</option>
+                <option value="Data Science">Data Science, Big Data & Analytics</option>
+                <option value="Blockchain">Blockchain, Web3 & Smart Contracts</option>
+                <option value="IoT">IoT, Robotics & Hardware Innovation</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Logo & Banner URLs -->
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label"><i class="fas fa-image"></i> Clan Logo Image URL</label>
+              <input type="url" class="form-control" id="edit-clan-logo-url" placeholder="https://example.com/logo.png">
+            </div>
+            <div class="form-group">
+              <label class="form-label"><i class="fas fa-panorama"></i> Clan Cover Banner Image URL</label>
+              <input type="url" class="form-control" id="edit-clan-banner-url" placeholder="https://example.com/banner.jpg">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Tech Stack & Tools</label>
+            <div class="tag-input-container" id="edit-clan-tech-container"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" id="edit-clan-desc"></textarea>
+          </div>
+
+          <!-- Clan Social Links -->
+          <h4 style="font-size: 0.9rem; font-weight: 800; color: var(--text-dark-primary); margin: 16px 0 8px;">
+            <i class="fas fa-link" style="color: var(--primary-purple);"></i> Clan Social Handles
+          </h4>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label"><i class="fab fa-discord" style="color: #5865F2;"></i> Discord Invite URL</label>
+              <input type="url" class="form-control" id="edit-clan-discord" placeholder="https://discord.gg/invite">
+            </div>
+            <div class="form-group">
+              <label class="form-label"><i class="fab fa-github"></i> GitHub URL</label>
+              <input type="url" class="form-control" id="edit-clan-github" placeholder="https://github.com/clan">
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label"><i class="fab fa-linkedin" style="color: #0A66C2;"></i> LinkedIn URL</label>
+              <input type="url" class="form-control" id="edit-clan-linkedin" placeholder="https://linkedin.com/company/clan">
+            </div>
+            <div class="form-group">
+              <label class="form-label"><i class="fas fa-globe" style="color: var(--primary-purple);"></i> Website URL</label>
+              <input type="url" class="form-control" id="edit-clan-website" placeholder="https://clan.dev">
+            </div>
+          </div>
+
+          <div style="background: #F8FAFC; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 14px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <label for="edit-clan-recruitment-toggle" style="font-weight: 700; font-size: 0.88rem; cursor: pointer;">
+                Open for Recruitment
+              </label>
+              <input type="checkbox" id="edit-clan-recruitment-toggle" style="width: 18px; height: 18px;">
+            </div>
+            <input type="text" class="form-control" id="edit-clan-roles" placeholder="Roles needed (e.g. Backend Dev, Pitch Specialist)">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeEditClanModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 8: ADD TROPHY -->
+  <div class="modal-overlay" id="add-trophy-modal">
+    <div class="modal-card" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <i class="fas fa-trophy" style="color: #F59E0B;"></i>
+          Add Trophy / Award
+        </h3>
+        <button class="modal-close-btn" onclick="closeAddTrophyModal()">&times;</button>
+      </div>
+      <form onsubmit="handleAddTrophySubmit(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Award Title <span class="req">*</span></label>
+            <input type="text" class="form-control" id="trophy-title-input" placeholder="e.g. Smart India Hackathon 2026 Finalist" required>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Category</label>
+              <select class="form-control" id="trophy-category-input">
+                <option value="National Level Hackathon">National Level Hackathon (e.g. SIH)</option>
+                <option value="International / Global Level">International / Global Level</option>
+                <option value="Inter-College Fest">Inter-College Fest</option>
+                <option value="Intra-College / Departmental">Intra-College / Departmental</option>
+                <option value="Corporate / Startup Challenge">Corporate / Startup Challenge</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Year</label>
+              <input type="text" class="form-control" id="trophy-year-input" value="2026">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Trophy Icon</label>
+            <select class="form-control" id="trophy-icon-input">
+              <option value="🏆">🏆 Trophy (1st Place / Finalist)</option>
+              <option value="🥇">🥇 Gold Medal</option>
+              <option value="🥈">🥈 Silver Medal</option>
+              <option value="🥉">🥉 Bronze Medal</option>
+              <option value="🎨">🎨 Design Award</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeAddTrophyModal()">Cancel</button>
+          <button type="submit" class="btn btn-orange">Add to Cabinet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 9: JOIN REQUEST -->
+  <div class="modal-overlay" id="join-request-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <i class="fas fa-paper-plane" style="color: var(--primary-orange);"></i>
+          Join Request: <span id="join-target-clan-name" style="color: var(--primary-purple); margin-left: 4px;"></span>
+        </h3>
+        <button class="modal-close-btn" onclick="closeJoinRequestModal()">&times;</button>
+      </div>
+      <form onsubmit="handleJoinRequestSubmit(event)">
+        <input type="hidden" id="join-target-clan-id">
+        <div class="modal-body">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Applicant Name</label>
+              <input type="text" class="form-control" id="join-applicant-name" readonly style="background: #F8FAFC;">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" id="join-applicant-email" readonly style="background: #F8FAFC;">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Degree & Branch</label>
+            <input type="text" class="form-control" id="join-applicant-branch" readonly style="background: #F8FAFC;">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Message / Why do you want to join this clan? <span class="req">*</span></label>
+            <textarea class="form-control" id="join-message" placeholder="Mention your skills, past projects, and what role you'd like to take..." required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeJoinRequestModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Send Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 10: DUAL APPROVAL REMOVAL -->
+  <div class="modal-overlay" id="dual-approval-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" style="color: #EF4444;">
+          <i class="fas fa-user-times"></i> Dual Approval Member Removal
+        </h3>
+        <button class="modal-close-btn" onclick="closeDualApprovalModal()">&times;</button>
+      </div>
+      <input type="hidden" id="remove-member-clan-id">
+      <input type="hidden" id="remove-member-id">
+      <div class="modal-body">
+        <div style="background: #FEF2F2; border: 1px solid #FECACA; border-radius: 12px; padding: 14px; margin-bottom: 16px;">
+          <h4 style="font-size: 0.92rem; font-weight: 800; color: #991B1B; margin-bottom: 4px;">
+            Target Member: <span id="remove-member-target-name"></span>
+          </h4>
+          <p style="font-size: 0.82rem; color: #B91C1C; margin-bottom: 6px;">
+            Removing a teammate requires <strong>BOTH Leader AND Co-Leader</strong> approval.
+          </p>
+          <div style="font-weight: 700; font-size: 0.82rem; color: #7F1D1D;" id="removal-vote-status-text">
+            Status: 0/2 Approvals
+          </div>
+        </div>
+
+        <p style="font-size: 0.84rem; color: var(--text-dark-secondary); margin-bottom: 12px;">
+          Simulate vote approval from:
+        </p>
+
+        <div style="display: flex; gap: 10px;">
+          <button type="button" class="btn btn-outline" style="flex: 1; border-color: #FCD34D; color: #B45309;" onclick="submitRemovalVote('Leader')">
+            <i class="fas fa-crown"></i> Vote as Leader
+          </button>
+          <button type="button" class="btn btn-outline" style="flex: 1; border-color: #DDD6FE; color: #6D28D9;" onclick="submitRemovalVote('Co-Leader')">
+            <i class="fas fa-star"></i> Vote as Co-Leader
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeDualApprovalModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 11: ADMIN ADD COMPETITION -->
+  <div class="modal-overlay" id="admin-event-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">
+          <i class="fas fa-trophy" style="color: var(--primary-orange);"></i>
+          Admin Portal - Add Competition
+        </h3>
+        <button class="modal-close-btn" onclick="closeAdminEventModal()">&times;</button>
+      </div>
+      <form onsubmit="handleCreateEventSubmit(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Competition Title <span class="req">*</span></label>
+            <input type="text" class="form-control" id="event-title-input" placeholder="e.g. Smart India Hackathon 2026, Hack2Skill" required>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Organizing Body <span class="req">*</span></label>
+              <input type="text" class="form-control" id="event-org-input" placeholder="e.g. AICTE / Ministry of Education" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Prize Pool <span class="req">*</span></label>
+              <input type="text" class="form-control" id="event-prize-input" placeholder="e.g. ₹1,00,000 / Problem" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Team Structure</label>
+              <input type="text" class="form-control" id="event-teamsize-input" placeholder="e.g. 3 - 6 Members">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Official Link</label>
+              <input type="url" class="form-control" id="event-link-input" placeholder="https://hackathon-website.com">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Description & Themes</label>
+            <textarea class="form-control" id="event-desc-input" placeholder="Themes, eligibility details..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeAdminEventModal()">Cancel</button>
+          <button type="submit" class="btn btn-orange">Publish Competition</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="mobile-bottom-nav">
+    <button class="mobile-nav-btn active" data-tab="discover" onclick="document.querySelector('[data-tab=discover]').click()">
+      <i class="fas fa-compass" style="font-size: 1.1rem;"></i>
+      <span>Discover</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="my-clans" onclick="document.querySelector('[data-tab=my-clans]').click()">
+      <i class="fas fa-shield-alt" style="font-size: 1.1rem;"></i>
+      <span>My Clans</span>
+    </button>
+    <button class="mobile-nav-btn" onclick="openCreateClanModal()">
+      <div class="mobile-create-fab"><i class="fas fa-plus"></i></div>
+      <span style="margin-top: -6px;">Create</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="competitions" onclick="document.querySelector('[data-tab=competitions]').click()">
+      <i class="fas fa-trophy" style="font-size: 1.1rem;"></i>
+      <span>Events</span>
+    </button>
+    <button class="mobile-nav-btn" onclick="openLinkedInProfileModal()">
+      <i class="fas fa-user" style="font-size: 1.1rem;"></i>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <!-- SCRIPTS -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
